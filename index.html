@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Scrapbook</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Special+Elite&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f3e6cf;
+  --paper-dark: #e6d4b5;
+  --green: #344a38;
+  --red: #963e35;
+  --gold: #b58b4d;
+  --ink: #382f26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #26372c;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* HOMEPAGE */
+
+#home {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  background:
+    linear-gradient(rgba(28, 43, 32, .58), rgba(28, 43, 32, .72)),
+    url("memory1.jpg") center/cover fixed;
+}
+
+.memory-wall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.memory {
+  position: absolute;
+  width: clamp(115px, 17vw, 210px);
+  padding: 9px 9px 24px;
+  background: #f5ead7;
+  box-shadow: 0 8px 22px #0007;
+  transform: rotate(var(--rotation));
+  opacity: .93;
+}
+
+.memory img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.memory:nth-child(1) { top: 5%; left: 5%; --rotation: -9deg; }
+.memory:nth-child(2) { top: 8%; right: 7%; --rotation: 8deg; }
+.memory:nth-child(3) { bottom: 6%; left: 4%; --rotation: 7deg; }
+.memory:nth-child(4) { bottom: 8%; right: 5%; --rotation: -8deg; }
+.memory:nth-child(5) { top: 43%; left: 1%; --rotation: -5deg; }
+.memory:nth-child(6) { top: 42%; right: 2%; --rotation: 6deg; }
+.memory:nth-child(7) { top: 2%; left: 42%; --rotation: 4deg; }
+.memory:nth-child(8) { bottom: 1%; left: 42%; --rotation: -4deg; }
+
+.home-paper {
+  position: relative;
+  z-index: 2;
+  width: min(570px, 94vw);
+  padding: 38px 28px;
+  text-align: center;
+  background:
+    linear-gradient(#f6ead5eF, #edddc2f5),
+    repeating-linear-gradient(0deg, transparent 0 28px, #b79c7440 29px);
+  border: 8px double #9b7848;
+  outline: 2px solid #e4c99c;
+  box-shadow: 0 18px 45px #0008;
+}
+
+.home-paper::before,
+.home-paper::after {
+  content: "✦";
+  position: absolute;
+  color: var(--red);
+  font-size: 25px;
+}
+
+.home-paper::before {
+  top: 12px;
+  left: 15px;
+}
+
+.home-paper::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+.eyebrow {
+  font-family: "Special Elite", serif;
+  color: var(--red);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.home-paper h1 {
+  margin: 10px 0 0;
+  font-family: "Caveat", cursive;
+  font-size: clamp(43px, 9vw, 66px);
+  color: var(--green);
+  line-height: 1;
+}
+
+.home-paper .intro {
+  font-family: "Special Elite", serif;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 14px auto 25px;
+  max-width: 380px;
+}
+
+.friend-buttons {
+  display: grid;
+  gap: 12px;
+  max-width: 330px;
+  margin: auto;
+}
+
+.friend-button {
+  border: 1px solid #9b7848;
+  background: var(--green);
+  color: #f7e9d0;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-family: "Caveat", cursive;
+  font-size: 27px;
+  transition: .2s;
+  box-shadow: 3px 4px 0 #b58b4d;
+}
+
+.friend-button:hover {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+.home-footer {
+  margin-top: 27px;
+  color: #756044;
+  font-family: "Special Elite", serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* PASSCODE PAGE */
+
+#lock {
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    linear-gradient(#26372cd9, #26372ce8),
+    url("memory2.jpg") center/cover;
+}
+
+.lock-paper {
+  width: min(420px, 94vw);
+  padding: 38px 27px;
+  text-align: center;
+  background: var(--paper);
+  border: 7px double var(--gold);
+  box-shadow: 0 15px 40px #0008;
+}
+
+.lock-paper h2 {
+  font-family: "Caveat", cursive;
+  font-size: 42px;
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.lock-paper p {
+  font-family: "Special Elite", serif;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lock-paper input {
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0 10px;
+  text-align: center;
+  letter-spacing: 8px;
+  font-size: 20px;
+  border: 1px solid #ad946e;
+  background: #fff9ed;
+  outline: none;
+}
+
+.lock-paper input:focus {
+  border-color: var(--green);
+}
+
+.action-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-family: "Special Elite", serif;
+  transition: .2s;
+}
+
+.action-button:hover {
+  background: var(--red);
+}
+
+.back-button {
+  margin-top: 17px;
+  border: none;
+  background: transparent;
+  color: var(--red);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: "Special Elite", serif;
+}
+
+.error {
+  min-height: 20px;
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+/* PERSONAL LETTER PAGE */
+
+#personal {
+  justify-content: center;
+  align-items: flex-start;
+  padding: 35px 15px;
+  background:
+    linear-gradient(#26372ce8, #26372ce8),
+    url("memory3.jpg") center/cover fixed;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(780px, 100%);
+  padding: clamp(25px, 6vw, 55px);
+  background:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 31px,
+      #b69a7130 32px
+    ),
+    var(--paper);
+  border: 8px double var(--gold);
+  box-shadow: 0 15px 45px #0009;
+}
+
+.letter-paper::before {
+  content: "✦  A LITTLE LETTER FOR YOU  ✦";
+  display: block;
+  text-align: center;
+  color: var(--red);
+  font-family: "Special Elite", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.letter-heading {
+  text-align: center;
+  font-family: "Caveat", cursive;
+  color: var(--green);
+  font-size: clamp(38px, 7vw, 54px);
+  margin: 0 0 25px;
+}
+
+.letter-content {
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #3d342b;
+}
+
+.letter-end {
+  margin-top: 28px;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  color: var(--red);
+  font-size: 25px;
+}
+
+.close-letter {
+  display: block;
+  margin: 30px auto 0;
+  padding: 10px 25px;
+  border: 1px solid var(--gold);
+  background: var(--green);
+  color: var(--paper);
+  cursor: pointer;
+  font-family: "Special Elite", serif;
+}
+
+.close-letter:hover {
+  background: var(--red);
+}
+
+@media (max-width: 650px) {
+  .memory {
+    width: 105px;
+    padding: 6px 6px 17px;
+  }
+
+  .memory img {
+    height: 85px;
+  }
+
+  .memory:nth-child(5),
+  .memory:nth-child(6),
+  .memory:nth-child(7),
+  .memory:nth-child(8) {
+    display: none;
+  }
+
+  .home-paper {
+    padding: 35px 20px;
+  }
+
+  .letter-content {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+<section id="home" class="screen active">
+
+  <div class="memory-wall">
+    <div class="memory"><img src="memory1.jpg" alt="Memory 1"></div>
+    <div class="memory"><img src="memory2.jpg" alt="Memory 2"></div>
+    <div class="memory"><img src="memory3.jpg" alt="Memory 3"></div>
+    <div class="memory"><img src="memory4.jpg" alt="Memory 4"></div>
+    <div class="memory"><img src="memory5.jpg" alt="Memory 5"></div>
+    <div class="memory"><img src="memory6.jpg" alt="Memory 6"></div>
+    <div class="memory"><img src="memory7.jpg" alt="Memory 7"></div>
+    <div class="memory"><img src="memory8.jpg" alt="Memory 8"></div>
+  </div>
+
+  <div class="home-paper">
+    <div class="eyebrow">A CHRISTMAS KEEPSAKE</div>
+    <h1>Our Little Scrapbook</h1>
+
+    <p class="intro">
+      A little collection of memories, friendship, and letters
+      for three people who made life a little more special.
+      <br><br>
+      Choose your name to open your letter.
+    </p>
+
+    <div class="friend-buttons">
+      <button class="friend-button" onclick="choosePerson('cha')">For Cha ✦</button>
+      <button class="friend-button" onclick="choosePerson('megs')">For Megs ✦</button>
+      <button class="friend-button" onclick="choosePerson('kye')">For Kye ✦</button>
+    </div>
+
+    <div class="home-footer">MADE WITH LOVE · CHRISTMAS 2026</div>
+  </div>
+</section>
+
+<!-- PASSCODE -->
+<section id="lock" class="screen">
+  <div class="lock-paper">
+    <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+    <h2 id="lockName">Hello!</h2>
+    <p>Enter your passcode to open your letter.</p>
+
+    <input
+      id="passcode"
+      type="password"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="••••••"
+      autocomplete="off"
+    >
+
+    <button class="action-button" onclick="unlock()">Open my letter</button>
+    <div class="error" id="errorMessage"></div>
+
+    <button class="back-button" onclick="goHome()">← Back to scrapbook</button>
+  </div>
+</section>
+
+<!-- PERSONAL LETTER -->
+<section id="personal" class="screen">
+  <article class="letter-paper">
+    <h2 class="letter-heading" id="personalName"></h2>
+    <div class="letter-content" id="letterContent"></div>
+    <div class="letter-end">With love, always. ♡</div>
+    <button class="close-letter" onclick="goHome()">Back to scrapbook</button>
+  </article>
+</section>
+
+<script>
+const people = {
+  cha: {
+    name: "Cha",
+    passcode: "120808",
+    letter: `Hello Cha!!! Happy Holidaysss!!! 🤍
+
+Anw, sorry pala hindi ako naka-go dun sa Pikol Borndate mo, may errands din kasi ako that day. I hope you had fun tho!! I hope you enjoyed your day and had the best time with everyone. You deserve to feel celebrated naman, especially on your special day. I hope you felt appreciated and loved because you really deserve that.
+
+Anw, I just want to say na Happy Holidays, and I'm really proud of you, sa lahat ng achievements mo and sa mga things you've accomplished this year. I know you worked hard for those things, and I hope you give yourself enough credit for everything you've done. Sometimes kasi we get so caught up with what's next that we forget to appreciate how far we've already come. So I hope you take a moment to look back and realize na you've actually done a lot. You deserve every good thing coming your way, Cha, and I genuinely hope you never doubt that.
+
+It's actually crazy to think na 5 years na tayong friends. LIKE, FIVE YEARS??? HAHAHA. Where did all those years go??? It feels like there are so many things that happened within those five years, and we've experienced different versions of ourselves along the way. We've had our own moments, random conversations, laughs, and memories that probably seemed ordinary at the time but became something worth remembering now. It's funny how some people become part of your life without you really realizing just how much time has passed.
+
+I know things haven't exactly been the same between us, especially after those 6 months na I chose to distance myself because of certain circumstances. I know that things changed after that, and maybe we didn't get to pick up where we left off the way we thought we would. And honestly, I don't expect everything to go back to how it used to be overnight. Things happen, people change, and sometimes situations affect friendships in ways we don't really expect. But I hope you never think na those changes made me forget everything we've shared. Because I haven't.
+
+I still appreciate those five years, Cha. I appreciate the memories, the experiences, and even the little things that we probably didn't think would matter that much. I wouldn't want you to think na just because we're not as close as before, those years suddenly meant nothing to me. They did, and they still do. I'm not saying this because I want things to be exactly how they were before, but because I genuinely want you to know that I'm thankful I got to have you as a friend during those years.
+
+And I guess that's one thing I've learned, that not every friendship will stay the same throughout the years. Sometimes people get busy with their own lives, priorities change, and there are circumstances that make things different. But that doesn't necessarily mean the friendship was any less genuine. We may not know every little update about each other's lives anymore, and we may not talk as often as we used to, but that doesn't mean I stopped caring about how you're doing. I still get happy whenever I see you achieving something, enjoying yourself, or simply doing well. Even from a distance, it's nice seeing you grow and become the person you're working towards being.
+
+I also hope you know that you don't have to feel like you need a reason to reach out. I know we're not exactly updated with each other's lives anymore, and sometimes it might feel a little different or awkward compared to before, but I hope you never feel like you can't share something with me. Whether it's something exciting, something random, a little achievement, or even just a story about how your day went, I'd still be happy to hear about it. No pressure or anything, of course. I just want you to know that the door is always open.
+
+So even if we're not as updated with each other's lives now, please know that I'll always be here, silently cheering for you and your next achievements. I'll always be happy to see you doing good, whether it's something big or even the smallest wins. You don't have to hear it from me all the time, but I'm genuinely rooting for you. I hope you get to experience things that make you realize how beautiful life can be, and I hope you meet people who appreciate you just as much as you deserve to be appreciated.
+
+Also, don't let yourself get too overworked ha!! I know you have your own goals and things you want to accomplish, but please don't forget that you're a person too, and you deserve to rest. Don't be too hard on yourself whenever things don't go as planned. You don't have to accomplish something every single day to prove that you're doing enough. It's okay to have slow days, it's okay to take breaks, and it's okay if things take a little longer than expected. I hope you learn to celebrate yourself even when there's no big achievement to show for it. Be proud of yourself, even for the little things. I hope you continue to grow without losing yourself in the process.
+
+I hope the coming year gives you more reasons to smile, more opportunities to explore, and more experiences that you'll look back on fondly. I hope you get to do the things you've been wanting to do, visit the places you've been wanting to visit, and accomplish the goals you've been working and praying for. I hope you surround yourself with people who bring out the best in you, people who make you feel comfortable being yourself, and people who genuinely want to see you succeed. And whenever things get difficult, I hope you remember that one bad day or one setback doesn't define how far you can go.
+
+I also hope you never lose the little things that make you who you are. Don't be so caught up in growing up and figuring everything out that you forget to enjoy the present. Take pictures, make memories, laugh at random things, try new experiences, and allow yourself to enjoy life outside all your responsibilities. There's still so much waiting for you, and I hope you get to experience all of it at your own pace.
+
+Anywayyy, I don't really know if I say these things enough, but I'm still genuinely grateful for you and for the five years we've shared. Things might be different now, and we might be in different phases of our lives, but I'll never look at our friendship as something I regret. If anything, I'm glad that at one point in my life, I got to share so many memories with you. Thank you for being part of those years, for the memories we've made, and for being someone I got to know beyond just being another person I met along the way.
+
+I don't know what the next years will look like for us, but I sincerely hope they're filled with good things for you. And who knows, maybe we'll have more random conversations, more stories to catch up on, and more memories to add someday. But regardless of how things turn out, I hope you know that I'll always wish you well.
+
+Take care alwaysss, Cha. Please eat well, get enough rest, and don't forget to enjoy your life outside all the things you need to accomplish. I hope life treats you kindly, and I hope you receive the same amount of happiness and kindness that you give to the people around you.
+
+Thank you for being part of my life for these five years. I'm proud of you, I'm happy for you, and I'm always rooting for you, even from a distance.
+
+Happy Holidays ulittt!!! I hope the coming year will be extra kind to you. You deserve so many good things, Cha. 🤍🎄`
+  },
+
+  megs: {
+    name: "Megs",
+    passcode: "052809",
+    letter: `HIIII MEGSSS!!! HAPPY HOLIDAYSSS!!! 🤍🎄
+
+Anw, what's uppp?? How have you been latelyyy? HAHAHA. I hope you're doing fine and enjoying the holidays so far. I actually didn't know how to start this letter kay I have a lot of things I wanna say, but at the same time, I don't wanna make it sound like some formal appreciation message or something. 😭 But anw, here we areee. I just wanted to make something for you this holiday season because why not?? And because I think you deserve a little reminder that you're appreciated too.
+
+You know, it's kinda funny how we meet people and eventually end up having memories with them that we never really expected to be so memorable. I don't think we always notice it while we're experiencing those moments. We just go with the flow, laugh about random things, talk about whatever comes to mind, and then go home like it's just another ordinary day. But when you look back, those are actually the moments you end up missing.
+
+And speaking of that, those times na diri ta palagi ga-tambay sa house? GIRLLL, I kinda miss those days. HAHAHAHA. Like, remember when we could just hang out without really having anything planned? Wala ra kaayo tay ginabuhat, sometimes just chika, random conversations, and whatever else would happen that day. It wasn't anything extravagant, but I genuinely enjoyed those moments. I miss that kind of simplicity, honestly. Kanang you don't really have to plan anything just to spend time together.
+
+It's a little sad pud when I think about how much things have changed. Before, those moments were just part of our usual days, and now, we don't really get to do them like we used to. I know we all have our own schedules and responsibilities na, and things aren't always as easy to arrange as before. Maybe we won't get to have those exact days again, and I guess that's just how things go sometimes. But I really hope you know that I treasure those memories. If there's one thing I wouldn't mind experiencing again, it's definitely those random tambay days. HAHAHA. Even just one more day of doing absolutely nothing together would be nice.
+
+But anyway, enough with me being sentimental HAHAHAHA. I just wanted to say that I'm genuinely happy we got to have those moments together. I'm thankful that I got to know you beyond just the usual hi's and hellos, and that we actually got to share parts of our lives with each other. I appreciate the times when we get to talk, the random things we end up laughing about, and even the little interactions that probably don't seem like much. Those things count too, you know?
+
+And Megs, I hope you know that I'm really proud of you. Whatever this year looked like for you, whether it was full of achievements, unexpected changes, or days when you were just trying to get through everything, I'm glad you made it here. I hope you give yourself a little credit for that. You don't always have to have something big to show for a year to say that you've grown. Sometimes, getting through things and learning along the way is already a lot.
+
+As we welcome another year, I hope you get to do more of the things that make you happy. I hope you have more spontaneous plans, more good food, more chika sessions, more pictures to keep, and more days that you'll wish would last a little longer. I hope you get to meet people who bring out the best in you and experience things that you'll be excited to share. And of course, I hope you get all the things you've been silently wishing for. Claim na natin yan HAHAHAHA.
+
+Also, don't forget to enjoy the little things, okayyy? We get so busy sometimes that we forget to actually enjoy what's happening around us. So I hope you get to have more days where you don't have to worry about deadlines, schoolworks, or whatever responsibilities are waiting for you. Just days where you can relax, do whatever you want, and enjoy your own company. Deserve na deserve mo rin naman magpahinga.
+
+I also hope that we don't become those people who only catch up through occasional updates HAHAHAHA. Kidding aside, I really hope we still get to spend time together whenever we can. I know things might not be exactly like before, but that doesn't mean we can't make new memories. Maybe different na ang setup, maybe we're both busier, but I would still love to have those random conversations and little hangouts again. Who knows, maybe we'll have more stories to laugh about next time.
+
+Anyway, Megs, thank you for being part of my memories. I know I don't always say these things, but I really do appreciate you and the time we've spent together. I'm glad that I have those moments to look back on, and I'm even more glad that you're one of the people I got to share them with. I hope you never feel like those little moments didn't mean anything, because they did. At least for me, they did.
+
+I guess that's all for nowww before I start adding another five paragraphs HAHAHAHA. I hope you enjoy the rest of your holidays, get to rest properly, and spend time with the people you love. Have fun, eat well, and make the most out of your break!!
+
+HAPPY HOLIDAYSSS AGAIN, MEGUMIII!!! Here's to another year of life, more memories, more random chika, and hopefully more tambay sessions HAHAHAHA. I'm really glad I got to know you, and I hope you have the happiest year ahead. Take care alwaysss, and know that I'm always wishing good things for youuu!! 🤍🎄`
+  },
+
+  kye: {
+    name: "Kye",
+    passcode: "040309",
+    letter: `Hello my Day One! Happy Holidays Kyeeee!!
+Ykw I miss you na, kakampi kita pero para kang kalaban, chos HAHAHAHAHA. Anwww, sending you this website that I personally made because you are one of the most important person in my life. And syempre, I wanted to make something special for you since six years of friendship isn't something I would just let pass without doing anything. And also Happy 6th Year Anniversary of Friendship pala. Akalain mo yun 6 years na tayo, and still going strong. Mas strong pa tayo sa ibang nga relasyon dyan eh. HAHAHAHAHA.
+
+Like, can you actually believe na six years na tayo? SIX YEARS??? Grabe, ang bilis ng panahon. Parang ang dami na nating pinagdaanan, and we've basically seen different versions of each other throughout these years. We've both changed in so many ways, and I'm sure marami pa tayong changes na pagdadaanan. But here we are, still friends after all this time.
+
+Anw Thank you for being with me through my ups and downs beb, I really appreciate it, and I hope you know how much your presence means to me. Thank you for all the random conversations, the chismis, the laughs, and even those moments na wala naman tayong matinong pinag-uusapan but somehow we still manage to entertain each other. HAHAHAHAHA. I also know na we've drift apart na din, but always know na nandito ako palagi for you. I know things aren't exactly the same as before, and we don't get to talk or update each other as much as we used to. But I hope you never think na it means I care any less about you. Dili man gud always na we can be available for each other, especially with everything happening in our lives. And that's okay naman. I understand that we both have our own priorities and responsibilities, but I still want you to know na you're someone I genuinely value.
+
+If need mo anything just ask me, kahit ano pa yan. I will alsays support you dawg, whether you need someone to listen to your rants, give you advice, or simply someone na makisabay sa imong mga kalokohan. HAHAHAHAHA. You don't have to feel like you're bothering me whenever you need someone. You can literally message me out of nowhere and tell me whatever's happening sa imong life. Even if it's something random or something you don't really know how to explain, I'm willing to listen.
+
+Sa 6 years na magkaibigan tayo it was a rollercoaster. I never really considered it na madami talaga nangyari satin na arguments, cause as far as I know wala namn. Except na lang what happened 9 months ago (?) HAHAHAHAHA. But anw, I'm glad na we got past that. I don't really want to focus on the things that already happened, and I'd rather appreciate the fact na we're still here. I guess that's one thing I appreciate about our friendship. We may have had our own misunderstandings, but it doesn't mean na we should forget all the good things we've shared because of them.
+
+And honestly, I hope you never feel like you have to pretend na everything is okay whenever things get difficult. I know there are probably things happening in your life na I don't know about anymore, and I won't force you to share anything you're not comfortable with. But if ever you need someone, naa rako. I may not always have the right words or the best advice, pero I'll always try my best to understand you. Sometimes you don't even need advice, you just need someone to listen to you yap, and I can definitely do that. HAHAHAHAHA.
+
+I love you kye, mahal kita kahit alam kong di mo ako mahal 💔. CHOS HAHAHAHAHA. But seriously, I love you, and I'm genuinely grateful na I got to have you as a friend. Thank you for being part of so many memories that I'll probably keep remembering even when we're older. You might not realize it, but I'm really happy that I got to experience these past six years with you.
+
+Anw A lot of things will happen in the next few years, know na naa rako pirmi saimong tapad to guide and help u. We'll probably get busier, meet new people, have different priorities, and experience things that might change us in ways we don't even expect. We'll have our own paths to take, and maybe there will be times na we won't be as present in each other's lives as we want to be. But I hope that doesn't stop us from being friends. I still want to hear about your random experiences, your achievements, your problems, and even the most unnecessary chismis you have. HAHAHAHAHA.
+Imagine us years from now, looking back at everything we've been through. I wonder what we'll be like by then. Hopefully, we're both doing well, living the lives we want, and still annoying each other like we always do. I hope we still get to randomly catch up and talk about how different things are compared to before. And sana by that time, we still have a lot of new memories to look back on, not just the ones from these past six years.
+
+Goodluck next year, and the next few years. I hope you get to achieve the things you've been wanting to achieve, and I hope things work out for you, even the things you haven't told anyone about. Don't pressure yourself too much, okay? We still have so much ahead of us, and there's no need to figure everything out agad. Take your time lang gud. I'm rooting for you always, even if I don't get to say it all the time.
+
+And please take care of yourself always. Don't forget to rest, enjoy your life, and appreciate the little things din. I hope you meet people who genuinely appreciate you and make you feel valued. You deserve good things, Kye, and I hope you get to experience them.
+
+Here's to more years of friendship, more chismis, more random conversations, more gala, more pictures, and more kalokohan together. I hope we get to celebrate more anniversaries like this, and I hope we still get to annoy each other even when we're old na. HAHAHAHAHA.
+I don't care how much things change or how busy we get, I hope we never become complete strangers. I hope we always find time to catch up and remind each other na we're still here. I don't want our friendship to just be something we look back on and say "those were the good old days." I still want us to make more of those days together.
+
+Happy 6th Year Anniversary, my Day One!! I love you always, Kyeeee. Thank you for six years of friendship, and hopefully, many more years to come. 
+
+And Ofcourse HAPPY HOLIDAYS!!! ENJOY YOUR CHRISTMAS AND NEW YEAR AHEAD!`
+  }
+};
+
+let selectedPerson = null;
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function choosePerson(personKey) {
+  selectedPerson = personKey;
+
+  const person = people[personKey];
+
+  document.getElementById("lockName").textContent =
+    "For " + person.name + " ♡";
+
+  document.getElementById("passcode").value = "";
+  document.getElementById("errorMessage").textContent = "";
+
+  showScreen("lock");
+  setTimeout(() => document.getElementById("passcode").focus(), 100);
+}
+
+function unlock() {
+  const enteredCode = document.getElementById("passcode").value;
+  const person = people[selectedPerson];
+
+  if (enteredCode === person.passcode) {
+    document.getElementById("personalName").textContent =
+      "Dear " + person.name + " ♡";
+
+    document.getElementById("letterContent").textContent =
+      person.letter;
+
+    showScreen("personal");
+  } else {
+    document.getElementById("errorMessage").textContent =
+      "Oops! That's not the right passcode. Try again.";
+    document.getElementById("passcode").value = "";
+  }
+}
+
+function goHome() {
+  selectedPerson = null;
+  showScreen("home");
+}
+
+document.getElementById("passcode").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    unlock();
+  }
+});
+</script>
+
+</body>
+</html>
+
